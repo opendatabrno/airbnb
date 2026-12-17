@@ -112,3 +112,6 @@ thead th{position:sticky;top:0;background:var(--bg);z-index:1;border-bottom:1px 
 
 @media (forced-colors:active){.pruh .b i{background:CanvasText}}
 @media (max-width:640px){.dlazdice{grid-template-columns:1fr 1fr;gap:10px}.dlazdice>div{padding:12px 14px}.dlazdice .ik,.dlazdice .zdroj-d{display:none}.dlazdice b{font-size:22px!important}.dlazdice span{font-size:13px}.ilustrace{display:none}.hlava{padding:24px 0 20px}.uvod{font-size:16px}.karta{padding:14px}.dlazdice b{font-size:27px}.kapitola{margin-top:32px}}
+
+.graf text.lab-ctx{fill:var(--mut);font-size:11.5px}
+@media (max-width:480px){.graf text.lab-ctx{font-size:10px}}

@@ -40,7 +40,7 @@ function osa(min, max, dilku = 4) {
    series: [{name, color, points:[[x,y]], width, label, ctx}]; X je pořadová osa (roky nebo měsíce) */
 function cary(el, series, o = {}) {
   const W = el.clientWidth || 640, uzky = W < 480, H = Math.round((o.vyska || 280) * (uzky ? .8 : 1));
-  const m = { l: o.ml || 48, r: series.some(s => s.label) ? (uzky ? 70 : 88) : 14, t: 14, b: 28 };
+  const m = { l: o.ml || 48, r: o.mr ? (uzky ? o.mr[0] : o.mr[1]) : series.some(s => s.label) ? (uzky ? 70 : 88) : 14, t: 14, b: 28 };
   const all = series.flatMap(s => s.points.filter(p => p[1] != null));
   const X = o.xs || [...new Set(all.map(p => p[0]))].sort((a, b) => a > b ? 1 : -1);
   const ys = all.map(p => p[1]);
@@ -65,7 +65,17 @@ function cary(el, series, o = {}) {
     const pts = s.points.filter(p => p[1] != null);
     const d = pts.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1)).join("");
     svg.append(S("path", { d, fill: "none", stroke: s.color, "stroke-width": s.width || 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-    if (s.label) { const p = pts[pts.length - 1]; const t = S("text", { x: x(p[0]) + 8, y: y(p[1]) + 4, class: "lab" }); t.textContent = s.label; svg.append(t); }
+  }
+  // popisky na konci čar, rozestrčené, aby se nepřekrývaly
+  const labs = series.filter(s => s.label).map(s => { const pts = s.points.filter(p => p[1] != null), p = pts[pts.length - 1]; return { s, x: x(p[0]), y0: y(p[1]), y: y(p[1]) }; })
+    .sort((a, b) => a.y0 - b.y0);
+  const mezera = uzky ? 11 : 12.5;
+  for (let i = 1; i < labs.length; i++) labs[i].y = Math.max(labs[i].y, labs[i - 1].y + mezera);
+  const dole = H - m.b, pres = labs.length ? labs[labs.length - 1].y - dole : 0;
+  if (pres > 0) { labs[labs.length - 1].y -= pres; for (let i = labs.length - 2; i >= 0; i--) labs[i].y = Math.min(labs[i].y, labs[i + 1].y - mezera); }
+  for (const l of labs) {
+    if (Math.abs(l.y - l.y0) > 3) svg.append(S("path", { d: `M${l.x + 2},${l.y0}L${l.x + 6},${l.y}`, stroke: css("--ctx"), fill: "none" }));
+    const t = S("text", { x: l.x + 8, y: l.y + 4, class: l.s.ctx ? "lab-ctx" : "lab" }); t.textContent = l.s.label; svg.append(t);
   }
   const hlavni = series.filter(s => !s.ctx);
   const cross = S("line", { y1: m.t, y2: H - m.b, stroke: css("--osa"), opacity: 0 }); svg.append(cross);
@@ -217,9 +227,9 @@ function grafy() {
 
   const mesta = Object.entries(D.mesta);
   cary($("g-mesta"), [
-    ...mesta.filter(([k]) => k !== "Brno").map(([k, p]) => ({ name: k, color: css("--ctx"), points: p, width: 1.5, ctx: true })),
+    ...mesta.filter(([k]) => k !== "Brno").map(([k, p]) => ({ name: k, color: css("--ctx"), points: p, width: 1.5, ctx: true, label: k })),
     { name: "Brno", color: css("--s1"), points: D.mesta.Brno, label: "Brno", width: 3 }],
-    { ref: 100, osa: v => nf.format(v), tip: v => nf.format(Math.round(v)), popis: "Index přenocování přes platformy, 2019 = 100" });
+    { ref: 100, mr: [74, 96], vyska: 380, osa: v => nf.format(v), tip: v => nf.format(Math.round(v)), popis: "Index přenocování přes platformy, 2019 = 100" });
 
   sloupce($("g-poplatek"), D.poplatek.map(p => [p[0], p[1], p[2], p[2] ? String(p[0]) : `${p[0]} (leden–${MES[p[3] - 1]})`]),
     { osa: v => v >= 1e6 ? nf.format(Math.round(v / 1e6)) + " mil." : nf.format(v), tip: v => nf.format(Math.round(v)) + " Kč", popis: "Poplatek z pobytu po letech" });

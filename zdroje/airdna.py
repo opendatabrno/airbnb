@@ -40,7 +40,7 @@ SL_LOZ = ["mesic", "loznice", "aktivni_nabidky", "prumerna_cena_noc_kc", "prumer
 NEPENEZNI = {"aktivni_nabidky", "nabidky_s_rezervaci", "rezervovane_noci", "obsazenost_pct"}
 
 ZDROJ = {"zdroj": "AirDNA (app.airdna.co), trh Brno",
-         "licence": "© AirDNA, souhrnné údaje zveřejněné se svolením; pro další užití ověřte podmínky AirDNA",
+         "licence": "© AirDNA, souhrnné údaje; pro další užití ověřte podmínky AirDNA",
          "poznamka": "Odhady AirDNA z veřejně viditelných nabídek Airbnb a Vrbo a dat Booking.com, ne oficiální "
                      "statistika. Aktivní nabídka = aspoň jedna rezervace v daném měsíci. Částky v Kč."}
 
