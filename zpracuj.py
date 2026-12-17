@@ -10,6 +10,7 @@ from pathlib import Path
 KOREN = Path(__file__).resolve().parent
 sys.path.insert(0, str(KOREN / "zdroje"))
 from spolecne import SUROVA, zapis_csv, zapis_json  # noqa: E402
+from airdna import airdna  # noqa: E402
 
 VYSTUP = KOREN / "vystup"
 BRNO_EU = "CZ002C"
@@ -170,8 +171,10 @@ def main() -> int:
     huz_r, m2 = huz()
     m3 = srovnani(plat, huz_r)
     m4 = poplatek()
-    zapis_json(VYSTUP / "metadata.json", {**m1, **m2, **m3, **m4})
-    print("vystup/:", ", ".join(sorted({**m1, **m2, **m3, **m4})))
+    m5 = airdna(zapis_csv)
+    meta = {**m1, **m2, **m3, **m4, **m5}
+    zapis_json(VYSTUP / "metadata.json", meta)
+    print("vystup/:", ", ".join(sorted(meta)))
     return 0
 
 

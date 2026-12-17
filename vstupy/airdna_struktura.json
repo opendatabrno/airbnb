@@ -1,0 +1,9 @@
+{
+ "stav_k": "2026-12-17",
+ "zaklad": "Základ: nabídky s aspoň jednou rezervací za posledních 12 měsíců. Ručně opsáno z AirDNA, stránka Listings (grafy nemají export).",
+ "cleneni": [
+  {"nazev": "kanal", "podily": {"jen Airbnb": 64.6, "jen Booking.com": 11.8, "více kanálů": 23.6}},
+  {"nazev": "typ", "podily": {"celý byt nebo dům": 90, "soukromý pokoj": 10}},
+  {"nazev": "dny_nabizeni", "podily": {"1–90 dní": 18, "91–180 dní": 15, "181–270 dní": 15, "271–365 dní": 52}}
+ ]
+}

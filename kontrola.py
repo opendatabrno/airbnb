@@ -68,6 +68,25 @@ def main() -> int:
         kc = int(x["skutecnost_kc"])
         over(0 < kc < 1_000_000_000, f"poplatek {x['rok']}: nepravděpodobná částka {kc}")
 
+    ad = cti("airdna_brno_mesicne.csv")
+    mes = [x["mesic"] for x in ad]
+    over(mes == sorted(mes) and len(mes) == len(set(mes)), "AirDNA: duplicitní nebo neseřazené měsíce")
+    if mes:
+        posl = dt.date.fromisoformat(mes[-1] + "-01")
+        over((dt.date.today() - posl).days < 100,
+             f"AirDNA: poslední měsíc {mes[-1]} je starý – stáhněte nové exporty (README, AirDNA)")
+        prvni = dt.date.fromisoformat(mes[0] + "-01")
+        ocek = (posl.year - prvni.year) * 12 + posl.month - prvni.month + 1
+        over(len(mes) == ocek, "AirDNA: díra v řadě měsíců")
+    for x in ad:
+        if x["prumerna_cena_noc_kc"]:
+            c = float(x["prumerna_cena_noc_kc"])
+            over(500 < c < 10_000, f"AirDNA {x['mesic']}: cena za noc {c} – export není v Kč?")
+        if x["obsazenost_pct"]:
+            over(0 < float(x["obsazenost_pct"]) <= 100, f"AirDNA {x['mesic']}: obsazenost mimo 0–100 %")
+        if x["aktivni_nabidky"]:
+            over(100 < int(x["aktivni_nabidky"]) < 10_000, f"AirDNA {x['mesic']}: nepravděpodobný počet nabídek")
+
     meta = json.loads((VYSTUP / "metadata.json").read_text(encoding="utf-8")) if (VYSTUP / "metadata.json").exists() else {}
     for soubor in VYSTUP.glob("*.csv"):
         over(soubor.name in meta, f"{soubor.name}: chybí v metadata.json")

@@ -17,6 +17,9 @@ Navazuje na stránku [Airbnb na data.brno.cz](https://data.brno.cz/pages/airbnb~
 | `huz_brno_mesicne.csv` | totéž měsíčně, od 1/2025 | ČSÚ DataStat `CRU02KR` (výběr `CRU02KRT1`) |
 | `platformy_vs_huz_rocne.csv` | přenocování přes platformy vedle přenocování v HUZ a jejich poměr | Eurostat + ČSÚ |
 | `poplatek_z_pobytu.csv` | příjem města z poplatku z pobytu v Kč, od 2012 | MF, výkaz FIN 2-12 M |
+| `airdna_brno_mesicne.csv` | Brno: aktivní nabídky, nabídky s rezervací, rezervované noci, obsazenost, průměrná cena za noc a průměrné měsíční tržby nabídky; od 12/2023 | AirDNA, ruční export |
+| `airdna_podle_loznic_mesicne.csv` | totéž podle počtu ložnic (aktivní nabídky, cena za noc, tržby) | AirDNA, ruční export |
+| `airdna_struktura.csv` | podíl nabídek podle kanálu, typu ubytování a počtu dní v roce, kdy jsou nabízené (jeden stav) | AirDNA, opsáno ze stránky |
 | `metadata.json` | popis, zdroj, licence a datum aktualizace zdroje ke každému souboru | – |
 
 Všechny soubory jsou CSV v UTF-8, oddělovač čárka, desetinná tečka.
@@ -27,14 +30,15 @@ Všechny soubory jsou CSV v UTF-8, oddělovač čárka, desetinná tečka.
 - **Eurostat** dostává data přímo od čtyř platforem (Airbnb, Booking, Expedia Group, Tripadvisor). Ubytování nabízené jinde (vlastní web, jiné portály) v řadě není.
 - **Pronajaté noci** (`pronajate_noci`) počítají noci, kdy bylo ubytování obsazené. **Přenocování** (`prenocovani`) počítá osobonoci, takže dva hosté na jednu noc znamenají dvě přenocování.
 - **Poplatek z pobytu** je od roku 2020 rozpočtová položka 1342. Do roku 2019 se sčítají položky 1342 (poplatek za lázeňský nebo rekreační pobyt) a 1345 (poplatek z ubytovací kapacity). Od roku 2020 je položka 1345 poplatek za komunální odpad, proto se nebere. U neuzavřeného roku je uvedena skutečnost od počátku roku (sloupec `data_za_mesic`).
-- **AirDNA** (odhady obsazenosti a tržeb jednotlivých inzerátů, dnešní zdroj Infogramu na data.brno.cz) zatím v repu není. Surová data AirDNA do veřejného repa nepatří (`.gitignore` blokuje `data/airdna/`), do `vystup/` půjdou jen agregace.
+- **AirDNA** jsou odhady komerční firmy z veřejně viditelných nabídek, ne oficiální statistika. V repu jsou jen souhrny za celý trh Brno, zveřejněné se svolením. Jednotlivé nabídky ani jejich polohy sem nepatří (`.gitignore` blokuje `data/airdna/`). **Aktivní nabídka** je ta, která měla v daném měsíci aspoň jednu rezervaci. Částky jsou v Kč tak, jak je AirDNA exportuje. Dlaždice přímo v aplikaci AirDNA počítá z dolarů dnešním kurzem, takže meziroční změny ceny a tržeb se mohou o pár procent lišit od čísel na webu.
 
 ## Jak to funguje
 
 ```
 zdroje/eurostat.py  ─┐
 zdroje/csu.py       ─┼─► data/surova/ ─► zpracuj.py ─► vystup/ ─► kontrola.py ─► commit
-zdroje/mf.py        ─┘                                       └─► web.py ─► _site/ (GitHub Pages)
+zdroje/mf.py        ─┤
+data/airdna/ (ručně)┘                                       └─► web.py ─► _site/ (GitHub Pages)
 ```
 
 - `zdroje/*.py` – jen standardní knihovna Pythonu (3.12+), žádné závislosti. Eurostat a ČSÚ se stahují pokaždé celé znovu, aby se promítly zpětné revize. U MF (archiv ~20 MB na rok) se znovu stahuje jen běžný a předchozí rok, `python zdroje/mf.py --vse` stáhne všechny.
@@ -58,12 +62,30 @@ python kontrola.py
 python web.py        # pak otevřít _site/index.html
 ```
 
+## Měsíční aktualizace AirDNA (ručně)
+
+AirDNA nemá veřejné API, takže jednou měsíčně (po 10. dni, kdy AirDNA doplní předchozí měsíc) je potřeba:
+
+1. Přihlásit se na [app.airdna.co](https://app.airdna.co/data/cz/34968/overview) (trh Brno) a vpravo nahoře mít měnu **CZK**.
+2. Na kartách trhu stáhnout tlačítkem **Export** tyto grafy (období „Last 3 years“):
+   - *Listings*: Supply Growth Over Time, Supply Growth by Bedroom Count
+   - *Occupancy*: Occupancy Over Time, Booking Demand
+   - *Revenue*: Listing Revenue by Month, Revenue by Bedroom Count
+   - *Rates*: Average Daily Rate, Average Daily Rate by Bedroom
+3. Uložit všech 8 CSV beze změny názvu do nové složky `data/airdna/RRRR-MM/` (např. `data/airdna/2027-01/`). Složka zůstává jen na disku.
+4. Spustit `python zpracuj.py`, `python kontrola.py` a `python web.py` a commitnout změny ve `vystup/`.
+
+Exporty sahají jen 3 roky zpět. Nové měsíce se proto přidávají k historii, která už je ve `vystup/`, a novější export přepíše stejný měsíc. Rozložení podle kanálu, typu a dostupnosti grafy na kartě *Listings* exportovat neumějí. Občas stačí opsat procenta do `vstupy/airdna_struktura.json` a změnit `stav_k`.
+
+Když data AirDNA nikdo 100 dní neobnoví, `kontrola.py` selže a automatická aktualizace založí issue s připomínkou.
+
 ## Zdroje a licence
 
 | Zdroj | API | Licence |
 |---|---|---|
 | Eurostat – Short-stay accommodation offered via online platforms | `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{sada}` | CC BY 4.0, © Evropská unie |
 | ČSÚ – DataStat | `https://data.csu.gov.cz/api/dotaz/v1/data/vybery/{vyber}?format=CSV` | otevřená data ČSÚ, uveďte zdroj |
+| AirDNA – trh Brno (id 34968) | žádné, ruční export z app.airdna.co | © AirDNA, souhrny zveřejněné se svolením |
 | MF ČR – Monitor státní pokladny | `https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/{rok}_{mesic}_Data_CSUIS_FINM.zip` | otevřená data MF, uveďte zdroj |
 
 Kód je pod licencí MIT (`LICENSE`). Data ve `vystup/` přebírají licence svých zdrojů, při použití uveďte zdroj podle `metadata.json`.

@@ -45,6 +45,36 @@ def main() -> None:
         "jv": [[r["mesic"], n(r["prenocovani"])] for r in jv if r["prenocovani"]],
         "pop": [[int(r["rok"]), n(r["skutecnost_kc"]), r["uplny_rok"] == "ano", int(r["data_za_mesic"])] for r in pop],
     }
+    # AirDNA (souhrny za trh Brno)
+    ad = cti("airdna_brno_mesicne.csv")
+    loz = cti("airdna_podle_loznic_mesicne.csv")
+    st = cti("airdna_struktura.csv")
+    data["ad"] = [[r["mesic"], n(r["aktivni_nabidky"]), n(r["obsazenost_pct"]), n(r["prumerna_cena_noc_kc"])] for r in ad]
+    posl_m = ad[-1]["mesic"]
+    data["loz"] = [[r["loznice"], n(r["aktivni_nabidky"])] for r in loz if r["mesic"] == posl_m]
+    data["st"] = {}
+    for r in st:
+        data["st"].setdefault(r["clenen"], []).append([r["kategorie"], n(r["podil_pct"])])
+
+    def ttm(rr):
+        f = lambda k: [float(x[k]) for x in rr]
+        noci, cena = f("rezervovane_noci"), f("prumerna_cena_noc_kc")
+        return {"trzby": sum(f("prumerne_trzby_nabidky_kc")), "obsaz": sum(f("obsazenost_pct")) / len(rr),
+                "cena": sum(a * b for a, b in zip(noci, cena)) / sum(noci)}
+    ted, lon = ttm(ad[-12:]), ttm(ad[-24:-12]) if len(ad) >= 24 else None
+    rok_zpet = next((r for r in ad if r["mesic"] == f"{int(posl_m[:4]) - 1}{posl_m[4:]}"), None)
+    MES_CS = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen",
+              "listopad", "prosinec"]
+    MES_2 = ["lednu", "únoru", "březnu", "dubnu", "květnu", "červnu", "červenci", "srpnu", "září", "říjnu",
+             "listopadu", "prosinci"]
+    od_m = ad[-12]["mesic"]
+
+    def zmena(a, b, pb=False):
+        if b is None:
+            return ""
+        d = a - b if pb else 100 * (a / b - 1)
+        return ("+" if d >= 0 else "−") + fmt(abs(d), 1 if pb else 0) + (" p. b." if pb else " %") + " meziročně"
+
     for r in mesta:
         if r["index_2019"]:
             data["mesta"].setdefault(r["mesto"], []).append([int(r["rok"]), n(r["index_2019"])])
@@ -87,6 +117,17 @@ def main() -> None:
         "{{SROVNANI}}": ("rostlo pomaleji než většina srovnávaných měst" if poradi > (len(idx) + 1) / 2 else
                          "rostlo rychleji než většina srovnávaných měst" if poradi < (len(idx) + 1) / 2 else
                          "rostlo zhruba jako střed srovnávaných měst"),
+        "{{AD_NAB}}": fmt(int(ad[-1]["aktivni_nabidky"])),
+        "{{AD_NAB_Z}}": zmena(int(ad[-1]["aktivni_nabidky"]), int(rok_zpet["aktivni_nabidky"]) if rok_zpet else None),
+        "{{AD_MES}}": f"{MES_2[int(posl_m[5:]) - 1]} {posl_m[:4]}",
+        "{{AD_OBD}}": f"{MES_CS[int(od_m[5:]) - 1]} {od_m[:4]} – {MES_CS[int(posl_m[5:]) - 1]} {posl_m[:4]}",
+        "{{AD_OBS}}": fmt(ted["obsaz"]) + " %",
+        "{{AD_OBS_Z}}": zmena(ted["obsaz"], lon["obsaz"] if lon else None, pb=True),
+        "{{AD_CENA}}": fmt(round(ted["cena"], -1)) + " Kč",
+        "{{AD_CENA_Z}}": zmena(ted["cena"], lon["cena"] if lon else None),
+        "{{AD_TRZBY}}": fmt(round(ted["trzby"], -3) / 1000) + " tis. Kč",
+        "{{AD_TRZBY_Z}}": zmena(ted["trzby"], lon["trzby"] if lon else None),
+        "{{AD_STAV}}": ".".join(str(int(x)) for x in reversed(st[0]["stav_k"].split("-"))) if st else "",
         "{{AKTUALIZACE}}": f"{dt.date.today().day}. {dt.date.today().month}. {dt.date.today().year}",
     }
     for k, v in nahrady.items():
@@ -123,6 +164,14 @@ p.uvod{color:var(--text-2);margin:0 0 24px;max-width:70ch}
 .dlazdice div{background:var(--surface-2);border-radius:10px;padding:14px 16px}
 .dlazdice b{display:block;font-size:1.7rem;line-height:1.2;font-variant-numeric:tabular-nums}
 .dlazdice span{color:var(--text-2);font-size:.9rem}
+h3{font-size:1rem;margin:20px 0 4px}
+h4{font-size:.95rem;margin:0 0 6px;font-weight:600}
+.dva{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 28px}
+.struktura{gap:20px 28px;margin-top:4px}
+.pruh{display:grid;grid-template-columns:minmax(110px,40%) 1fr;align-items:center;gap:8px;font-size:.9rem;margin:5px 0}
+.pruh span:first-child{color:var(--text-2)}
+.pruh .b{display:flex;align-items:center;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pruh .b i{display:block;height:12px;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
 .popis{color:var(--text-2);margin:0 0 8px;max-width:70ch}
 .graf{position:relative;width:100%}
 .graf svg{display:block;width:100%;height:auto;overflow:visible}
@@ -151,7 +200,8 @@ footer{margin-top:40px;color:var(--text-2);font-size:.85rem;border-top:1px solid
 <h1>Krátkodobé ubytování v Brně</h1>
 <p class="uvod">Kolik nocí stráví hosté v Brně v ubytování nabízeném přes Airbnb, Booking, Expedii a Tripadvisor,
 jak rychle to roste ve srovnání s hotely a jinými městy a kolik město vybere na poplatku z pobytu.
-Stránka stojí na otevřených datech Eurostatu, ČSÚ a Ministerstva financí a aktualizuje se automaticky.</p>
+Stránka stojí na otevřených datech Eurostatu, ČSÚ a Ministerstva financí, která se aktualizují automaticky,
+a na měsíčních odhadech firmy AirDNA o nabídkách v Brně.</p>
 
 <div class="dlazdice">
  <div><b>{{PLAT_N}}</b><span>přenocování přes platformy v roce {{ROK_P}}</span></div>
@@ -167,6 +217,33 @@ Ze všech přenocování přes platformy v roce {{ROK_P}} připadlo na zahranič
 <div class="legenda"><span><i style="background:var(--s1)"></i>Online platformy</span><span><i style="background:var(--s2)"></i>Hotely a další hromadná zařízení</span></div>
 <div class="graf" id="g-srovnani"></div>
 <details><summary>Tabulka</summary><div id="t-srovnani"></div></details>
+
+<h2>Nabídky v Brně podle AirDNA</h2>
+<p class="popis">Kolik bytů a domů se v Brně krátkodobě pronajímá, jak jsou obsazené a za kolik. Čísla jsou odhady
+analytické firmy AirDNA z nabídek na Airbnb, Vrbo a Booking.com, ne oficiální statistika. Za aktivní nabídku se
+počítá ta, která měla v daném měsíci aspoň jednu rezervaci. Průměry za posledních 12 měsíců ({{AD_OBD}}).</p>
+<div class="dlazdice">
+ <div><b>{{AD_NAB}}</b><span>aktivních nabídek v {{AD_MES}}<br>{{AD_NAB_Z}}</span></div>
+ <div><b>{{AD_OBS}}</b><span>průměrná obsazenost nabízených nocí<br>{{AD_OBS_Z}}</span></div>
+ <div><b>{{AD_CENA}}</b><span>průměrná cena za noc<br>{{AD_CENA_Z}}</span></div>
+ <div><b>{{AD_TRZBY}}</b><span>tržby průměrné nabídky za rok<br>{{AD_TRZBY_Z}}</span></div>
+</div>
+<h3>Aktivní nabídky</h3>
+<div class="graf" id="g-ad-nab"></div>
+<div class="dva">
+ <div><h3>Obsazenost</h3><div class="graf" id="g-ad-obs"></div></div>
+ <div><h3>Průměrná cena za noc</h3><div class="graf" id="g-ad-cena"></div></div>
+</div>
+<details><summary>Tabulka</summary><div id="t-ad"></div></details>
+<h3>Jaké nabídky to jsou</h3>
+<div class="dva struktura">
+ <div><h4>Počet ložnic <span class="zdroj">(aktivní nabídky v {{AD_MES}})</span></h4><div id="s-loz"></div></div>
+ <div><h4>Typ ubytování</h4><div id="s-typ"></div></div>
+ <div><h4>Kolik dní v roce je nabídka volná k rezervaci</h4><div id="s-dny"></div></div>
+ <div><h4>Kde je nabídka inzerovaná</h4><div id="s-kanal"></div></div>
+</div>
+<p class="pozn">Typ, dostupnost a kanál: nabídky s aspoň jednou rezervací za posledních 12 měsíců, stav k {{AD_STAV}}.
+Ložnice: 1 = včetně garsoniér. Zdroj: © AirDNA, zveřejněno se svolením.</p>
 
 <h2>Brno ve srovnání s dalšími městy</h2>
 <p class="popis">Přenocování přes online platformy, index 2019 = 100 (rok před covidem). Šedě Praha, Ostrava a další
@@ -191,11 +268,12 @@ pobyt a poplatek z ubytovací kapacity). Poplatek platí hosté hotelů i bytů 
 <ul class="data">{{SOUBORY}}</ul>
 <p class="pozn">Popis sloupců a metodika: <a href="https://github.com/opendatabrno/airbnb">github.com/opendatabrno/airbnb</a>.</p>
 
-<footer>Aktualizováno {{AKTUALIZACE}}. Data: Eurostat (CC BY 4.0), ČSÚ, MF ČR – Monitor státní pokladny. Zpracování: data.Brno.</footer>
+<footer>Aktualizováno {{AKTUALIZACE}}. Data: Eurostat (CC BY 4.0), ČSÚ, MF ČR – Monitor státní pokladny, © AirDNA. Zpracování: data.Brno.</footer>
 </main>
 <div class="tip" id="tip"></div>
 <script>
 const D = {{DATA}};
+const mesTipG = v => ['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'][+v.slice(5)-1]+' '+v.slice(0,4);
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const nf = new Intl.NumberFormat('cs-CZ');
 const tip = document.getElementById('tip');
@@ -279,11 +357,25 @@ function kresli(){
   cary(document.getElementById('g-jv'), [{name:'Přenocování',color:css('--s1'),points:D.jv}],
     {xs:jvx, vsechnyX:true, format:celaCisla, xLab:v=>v.slice(5)==='01'&&(innerWidth>=600||+v.slice(0,4)%2===0)?v.slice(0,4):'',
      tipX:v=>MES[+v.slice(5)-1]+' '+v.slice(0,4), vyska:260});
+  const adx=D.ad.map(p=>p[0]), mesLab=v=>v.slice(5)==='01'?v.slice(0,4):'', mesTip=v=>MES[+v.slice(5)-1]+' '+v.slice(0,4);
+  cary(document.getElementById('g-ad-nab'), [{name:'Aktivní nabídky',color:css('--s1'),points:D.ad.map(p=>[p[0],p[1]])}],
+    {xs:adx, vsechnyX:true, format:(v)=>nf.format(Math.round(v)), xLab:mesLab, tipX:mesTip, vyska:240});
+  cary(document.getElementById('g-ad-obs'), [{name:'Obsazenost',color:css('--s1'),points:D.ad.map(p=>[p[0],p[2]])}],
+    {xs:adx, vsechnyX:true, format:(v,t)=>(t?nf.format(v):nf.format(Math.round(v)))+' %', xLab:mesLab, tipX:mesTip, vyska:220});
+  cary(document.getElementById('g-ad-cena'), [{name:'Cena za noc',color:css('--s1'),points:D.ad.map(p=>[p[0],p[3]])}],
+    {xs:adx, vsechnyX:true, format:(v,t)=>nf.format(Math.round(v))+(t?' Kč':''), xLab:mesLab, tipX:mesTip, vyska:220});
   sloupce(document.getElementById('g-pop'), D.pop.map(p=>[p[0],p[1],p[2],p[3]]),
     {format:(v,t)=>t?nf.format(Math.round(v))+' Kč':(v>=1e6?nf.format(+(v/1e6).toFixed(0))+' mil.':nf.format(v)),
      tipX:d=>d[0]+(d[2]?'':` (leden–${MES[d[3]-1]})`)});
 }
 kresli();
+function pruhy(id, polozky, jednotka){ const max=Math.max(...polozky.map(p=>p[1]));
+  document.getElementById(id).innerHTML=polozky.map(([k,v])=>`<div class="pruh"><span>${k}</span><span class="b"><i style="width:${(62*v/max).toFixed(1)}%"></i>${jednotka(v)}</span></div>`).join(''); }
+const soucetLoz=D.loz.reduce((a,p)=>a+p[1],0);
+pruhy('s-loz', D.loz.filter(p=>p[1]>0).map(p=>[p[0]==='6+'?'6 a více':p[0]==='1'?'1 (vč. garsoniér)':p[0], p[1]]), v=>nf.format(v)+' ('+nf.format(+(100*v/soucetLoz).toFixed(v/soucetLoz<.01?1:0))+' %)');
+const pct=v=>nf.format(v)+' %';
+pruhy('s-typ', D.st.typ||[], pct); pruhy('s-dny', D.st.dny_nabizeni||[], pct); pruhy('s-kanal', D.st.kanal||[], pct);
+tabulka('t-ad',['Měsíc','Aktivní nabídky','Obsazenost','Cena za noc'],D.ad.map(p=>[mesTipG(p[0]),nf.format(p[1]),nf.format(p[2])+' %',nf.format(Math.round(p[3]))+' Kč']));
 const roky=[...new Set([...D.huz.map(p=>p[0]),...D.plat.map(p=>p[0])])].sort();
 tabulka('t-srovnani',['Rok','Platformy','Hotely a další'],roky.map(r=>[r,...[D.plat,D.huz].map(s=>{const p=s.find(p=>p[0]===r);return p?nf.format(p[1]):null;})]));
 const mr=[...new Set(Object.values(D.mesta).flat().map(p=>p[0]))].sort();

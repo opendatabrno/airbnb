@@ -1,4 +1,22 @@
 {
+ "airdna_brno_mesicne.csv": {
+  "licence": "© AirDNA, souhrnné údaje zveřejněné se svolením; pro další užití ověřte podmínky AirDNA",
+  "popis": "Brno: aktivní nabídky krátkodobého pronájmu, obsazenost, průměrná cena za noc a průměrné měsíční tržby jedné nabídky, měsíčně.",
+  "poznamka": "Odhady AirDNA z veřejně viditelných nabídek Airbnb a Vrbo a dat Booking.com, ne oficiální statistika. Aktivní nabídka = aspoň jedna rezervace v daném měsíci. Částky v Kč.",
+  "zdroj": "AirDNA (app.airdna.co), trh Brno"
+ },
+ "airdna_podle_loznic_mesicne.csv": {
+  "licence": "© AirDNA, souhrnné údaje zveřejněné se svolením; pro další užití ověřte podmínky AirDNA",
+  "popis": "Brno: aktivní nabídky, průměrná cena za noc a průměrné měsíční tržby podle počtu ložnic (1 = včetně garsoniér), měsíčně.",
+  "poznamka": "Odhady AirDNA z veřejně viditelných nabídek Airbnb a Vrbo a dat Booking.com, ne oficiální statistika. Aktivní nabídka = aspoň jedna rezervace v daném měsíci. Částky v Kč.",
+  "zdroj": "AirDNA (app.airdna.co), trh Brno"
+ },
+ "airdna_struktura.csv": {
+  "licence": "© AirDNA, souhrnné údaje zveřejněné se svolením; pro další užití ověřte podmínky AirDNA",
+  "popis": "Brno: podíl nabídek podle kanálu, typu ubytování a počtu dní v roce, kdy jsou nabízené. Základ: nabídky s aspoň jednou rezervací za posledních 12 měsíců. Ručně opsáno z AirDNA, stránka Listings (grafy nemají export).",
+  "poznamka": "Odhady AirDNA z veřejně viditelných nabídek Airbnb a Vrbo a dat Booking.com, ne oficiální statistika. Aktivní nabídka = aspoň jedna rezervace v daném měsíci. Částky v Kč.",
+  "zdroj": "AirDNA (app.airdna.co), trh Brno"
+ },
  "huz_brno_mesicne.csv": {
   "licence": "otevřená data ČSÚ, uveďte zdroj",
   "popis": "Brno: hosté a přenocování v hromadných ubytovacích zařízeních, měsíčně (od 2025).",
