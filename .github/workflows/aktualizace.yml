@@ -1,0 +1,68 @@
+# Jednou měsíčně stáhne zdroje (Eurostat, ČSÚ, MF), přepočítá tabulky ve vystup/ a při změně je commitne.
+# Když stahování nebo kontrola selže, založí issue (a při dalším úspěchu ho nezavírá – to udělá člověk).
+name: Aktualizace dat
+
+on:
+  schedule:
+    - cron: "17 5 12 * *"   # 12. den v měsíci; ČSÚ vydává měsíční data HUZ zhruba 6 týdnů po konci měsíce
+  workflow_dispatch:
+    inputs:
+      vse:
+        description: "Stáhnout znovu i uzavřené roky MF"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: aktualizace-dat
+  cancel-in-progress: false
+
+jobs:
+  aktualizace:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Eurostat
+        run: python zdroje/eurostat.py
+
+      - name: ČSÚ
+        run: python zdroje/csu.py
+
+      - name: MF – poplatek z pobytu
+        run: python zdroje/mf.py ${{ inputs.vse && '--vse' || '' }}
+
+      - name: Zpracování
+        run: python zpracuj.py
+
+      - name: Kontrola
+        run: python kontrola.py
+
+      - name: Commit změn
+        run: |
+          git add data vystup
+          if git diff --cached --quiet; then
+            echo "Žádná nová data."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Aktualizace dat $(date +%Y-%m-%d)" -m "$(git diff --cached --stat | tail -1)"
+          git push
+
+      - name: Issue při chybě
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Aktualizace dat selhala ($(date +%Y-%m-%d))" \
+            --body "Běh: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Nejčastěji změna struktury API zdroje nebo nevěrohodná hodnota (viz krok Kontrola)."

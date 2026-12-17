@@ -1,0 +1,127 @@
+obdobi,ukazatel_kod,ukazatel,rezidence_kod,rezidence,kategorie,hodnota,jednotka
+2012,2654,Počet hostů,0,Celkem,HUZ celkem,439763.0,osoba
+2012,2654,Počet hostů,17,Nerezidenti,HUZ celkem,227084.0,osoba
+2012,2654,Počet hostů,203,Rezidenti,HUZ celkem,212679.0,osoba
+2012,2655,Počet přenocování,0,Celkem,HUZ celkem,778468.0,četnostní jednotka
+2012,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,416404.0,četnostní jednotka
+2012,2655,Počet přenocování,203,Rezidenti,HUZ celkem,362064.0,četnostní jednotka
+2012,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.7702,
+2012,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,1.8337003047,
+2012,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.7023965695,
+2013,2654,Počet hostů,0,Celkem,HUZ celkem,473927.0,osoba
+2013,2654,Počet hostů,17,Nerezidenti,HUZ celkem,256448.0,osoba
+2013,2654,Počet hostů,203,Rezidenti,HUZ celkem,217479.0,osoba
+2013,2655,Počet přenocování,0,Celkem,HUZ celkem,846493.0,četnostní jednotka
+2013,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,479567.0,četnostní jednotka
+2013,2655,Počet přenocování,203,Rezidenti,HUZ celkem,366926.0,četnostní jednotka
+2013,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.78613,
+2013,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,1.8700360307,
+2013,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.687178992,
+2014,2654,Počet hostů,0,Celkem,HUZ celkem,513010.0,osoba
+2014,2654,Počet hostů,17,Nerezidenti,HUZ celkem,274610.0,osoba
+2014,2654,Počet hostů,203,Rezidenti,HUZ celkem,238400.0,osoba
+2014,2655,Počet přenocování,0,Celkem,HUZ celkem,921828.0,četnostní jednotka
+2014,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,504927.0,četnostní jednotka
+2014,2655,Počet přenocování,203,Rezidenti,HUZ celkem,416901.0,četnostní jednotka
+2014,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.7969006452,
+2014,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,1.838705801,
+2014,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.7487458054,
+2015,2654,Počet hostů,0,Celkem,HUZ celkem,535554.0,osoba
+2015,2654,Počet hostů,17,Nerezidenti,HUZ celkem,280197.0,osoba
+2015,2654,Počet hostů,203,Rezidenti,HUZ celkem,255357.0,osoba
+2015,2655,Počet přenocování,0,Celkem,HUZ celkem,947708.0,četnostní jednotka
+2015,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,506983.0,četnostní jednotka
+2015,2655,Počet přenocování,203,Rezidenti,HUZ celkem,440725.0,četnostní jednotka
+2015,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.769584393,
+2015,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,1.809380543,
+2015,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.7259170495,
+2016,2654,Počet hostů,0,Celkem,HUZ celkem,589786.0,osoba
+2016,2654,Počet hostů,17,Nerezidenti,HUZ celkem,317462.0,osoba
+2016,2654,Počet hostů,203,Rezidenti,HUZ celkem,272324.0,osoba
+2016,2655,Počet přenocování,0,Celkem,HUZ celkem,1027087.0,četnostní jednotka
+2016,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,563792.0,četnostní jednotka
+2016,2655,Počet přenocování,203,Rezidenti,HUZ celkem,463295.0,četnostní jednotka
+2016,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.7414570709,
+2016,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,1.7759353875,
+2016,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.7012639356,
+2017,2654,Počet hostů,0,Celkem,HUZ celkem,722535.0,osoba
+2017,2654,Počet hostů,17,Nerezidenti,HUZ celkem,388102.0,osoba
+2017,2654,Počet hostů,203,Rezidenti,HUZ celkem,334433.0,osoba
+2017,2655,Počet přenocování,0,Celkem,HUZ celkem,1266126.0,četnostní jednotka
+2017,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,689418.0,četnostní jednotka
+2017,2655,Počet přenocování,203,Rezidenti,HUZ celkem,576708.0,četnostní jednotka
+2017,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.752338641,
+2017,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,1.776383528,
+2017,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.7244350886,
+2018,2654,Počet hostů,0,Celkem,HUZ celkem,800863.0,osoba
+2018,2654,Počet hostů,17,Nerezidenti,HUZ celkem,425711.0,osoba
+2018,2654,Počet hostů,203,Rezidenti,HUZ celkem,375152.0,osoba
+2018,2655,Počet přenocování,0,Celkem,HUZ celkem,1410824.0,četnostní jednotka
+2018,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,769330.0,četnostní jednotka
+2018,2655,Počet přenocování,203,Rezidenti,HUZ celkem,641494.0,četnostní jednotka
+2018,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.761629642,
+2018,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,1.8071649546,
+2018,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.7099575639,
+2019,2654,Počet hostů,0,Celkem,HUZ celkem,875276.0,osoba
+2019,2654,Počet hostů,17,Nerezidenti,HUZ celkem,483617.0,osoba
+2019,2654,Počet hostů,203,Rezidenti,HUZ celkem,391659.0,osoba
+2019,2655,Počet přenocování,0,Celkem,HUZ celkem,1540397.0,četnostní jednotka
+2019,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,848816.0,četnostní jednotka
+2019,2655,Počet přenocování,203,Rezidenti,HUZ celkem,691581.0,četnostní jednotka
+2019,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.759898592,
+2019,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,1.7551409483,
+2019,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.7657732875,
+2020,2654,Počet hostů,0,Celkem,HUZ celkem,329922.0,osoba
+2020,2654,Počet hostů,17,Nerezidenti,HUZ celkem,119732.0,osoba
+2020,2654,Počet hostů,203,Rezidenti,HUZ celkem,210190.0,osoba
+2020,2655,Počet přenocování,0,Celkem,HUZ celkem,624519.0,četnostní jednotka
+2020,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,227785.0,četnostní jednotka
+2020,2655,Počet přenocování,203,Rezidenti,HUZ celkem,396734.0,četnostní jednotka
+2020,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.8929292378,
+2020,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,1.9024571543,
+2020,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.8875017841,
+2021,2654,Počet hostů,0,Celkem,HUZ celkem,375795.0,osoba
+2021,2654,Počet hostů,17,Nerezidenti,HUZ celkem,129745.0,osoba
+2021,2654,Počet hostů,203,Rezidenti,HUZ celkem,246050.0,osoba
+2021,2655,Počet přenocování,0,Celkem,HUZ celkem,735737.0,četnostní jednotka
+2021,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,272046.0,četnostní jednotka
+2021,2655,Počet přenocování,203,Rezidenti,HUZ celkem,463691.0,četnostní jednotka
+2021,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.957814766,
+2021,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,2.0967744422,
+2021,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.8845397277,
+2022,2654,Počet hostů,0,Celkem,HUZ celkem,706384.0,osoba
+2022,2654,Počet hostů,17,Nerezidenti,HUZ celkem,309346.0,osoba
+2022,2654,Počet hostů,203,Rezidenti,HUZ celkem,397038.0,osoba
+2022,2655,Počet přenocování,0,Celkem,HUZ celkem,1194731.0,četnostní jednotka
+2022,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,525484.0,četnostní jednotka
+2022,2655,Počet přenocování,203,Rezidenti,HUZ celkem,669247.0,četnostní jednotka
+2022,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.6913336089,
+2022,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,1.6986933725,
+2022,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.6855993633,
+2023,2654,Počet hostů,0,Celkem,HUZ celkem,852542.0,osoba
+2023,2654,Počet hostů,17,Nerezidenti,HUZ celkem,426711.0,osoba
+2023,2654,Počet hostů,203,Rezidenti,HUZ celkem,425831.0,osoba
+2023,2655,Počet přenocování,0,Celkem,HUZ celkem,1410611.0,četnostní jednotka
+2023,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,710044.0,četnostní jednotka
+2023,2655,Počet přenocování,203,Rezidenti,HUZ celkem,700567.0,četnostní jednotka
+2023,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.6545941432,
+2023,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,1.6639927258,
+2023,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.645176138,
+2024,2654,Počet hostů,0,Celkem,HUZ celkem,852389.0,osoba
+2024,2654,Počet hostů,17,Nerezidenti,HUZ celkem,449064.0,osoba
+2024,2654,Počet hostů,203,Rezidenti,HUZ celkem,403325.0,osoba
+2024,2655,Počet přenocování,0,Celkem,HUZ celkem,1399987.0,četnostní jednotka
+2024,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,734379.0,četnostní jednotka
+2024,2655,Počet přenocování,203,Rezidenti,HUZ celkem,665608.0,četnostní jednotka
+2024,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.6424273424,
+2024,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,1.6353548715,
+2024,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.6503018657,
+2025,2654,Počet hostů,0,Celkem,HUZ celkem,871192.0,osoba
+2025,2654,Počet hostů,17,Nerezidenti,HUZ celkem,460025.0,osoba
+2025,2654,Počet hostů,203,Rezidenti,HUZ celkem,411167.0,osoba
+2025,2655,Počet přenocování,0,Celkem,HUZ celkem,1480746.0,četnostní jednotka
+2025,2655,Počet přenocování,17,Nerezidenti,HUZ celkem,801941.0,četnostní jednotka
+2025,2655,Počet přenocování,203,Rezidenti,HUZ celkem,678805.0,četnostní jednotka
+2025,5443,Průměrný počet přenocování,0,Celkem,HUZ celkem,1.6996781421,
+2025,5443,Průměrný počet přenocování,17,Nerezidenti,HUZ celkem,1.7432552579,
+2025,5443,Průměrný počet přenocování,203,Rezidenti,HUZ celkem,1.650922861,

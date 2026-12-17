@@ -1,0 +1,20 @@
+{
+ "tour_ce_oan3": {
+  "aktualizace_zdroje": "2026-09-22T23:00:00+0200",
+  "nazev": "Guest nights spent at short-stay accommodation offered via online platforms by NUTS 3 region",
+  "radku": 48,
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_ce_oan3?lang=en&geo=CZ&geo=CZ06&geo=CZ064"
+ },
+ "tour_ce_oarc": {
+  "aktualizace_zdroje": "2026-09-22T23:00:00+0200",
+  "nazev": "Short-stay accommodation offered via online platforms by residence of the guest and cities",
+  "radku": 20582,
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_ce_oarc?lang=en"
+ },
+ "tour_ce_omn12": {
+  "aktualizace_zdroje": "2026-10-02T11:00:00+0200",
+  "nazev": "Short-stay accommodation offered via online platforms by months, residence of the guest and NUTS 1 and NUTS 2 region",
+  "radku": 1926,
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_ce_omn12?lang=en&geo=CZ&geo=CZ06"
+ }
+}

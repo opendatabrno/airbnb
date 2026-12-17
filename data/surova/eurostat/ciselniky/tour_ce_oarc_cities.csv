@@ -1,0 +1,302 @@
+kod,nazev
+AT,Austria
+AT001C,Wien (greater city)
+AT002C,Graz
+AT003C,Linz (greater city)
+AT004C,Salzburg
+AT005C,Innsbruck
+BE,Belgium
+BE001C,Bruxelles/Brussel (greater city)
+BE002C,Antwerpen (greater city)
+BE003C,Gent
+BE004C,Charleroi (greater city)
+BE005C,Liège (greater city)
+BE006C,Brugge
+BE011C,Oostende (greater city)
+BG,Bulgaria
+BG001C,Sofia
+BG002C,Plovdiv
+BG003C,Varna
+BG004C,Burgas
+CH,Switzerland
+CH001C,Bern (greater city)
+CH002C,Zurich (greater city)
+CH003C,Geneva (greater city)
+CH004C,Basel (greater city)
+CH005C,Lausanne (greater city)
+CH006C,Lucerne (greater city)
+CH008C,Lugano (greater city)
+CY,Cyprus
+CY001C,Lefkosia (greater city)
+CY002C,Larnaka (greater city)
+CY003C,Lemesos (greater city)
+CZ,Czechia
+CZ001C,Praha
+CZ002C,Brno
+CZ003C,Ostrava
+CZ013C,Karlovy Vary
+DE,Germany
+DE001C,Berlin
+DE002C,Hamburg
+DE003C,München
+DE004C,Köln
+DE005C,Frankfurt am Main
+DE006C,Essen
+DE007C,Stuttgart
+DE008C,Leipzig
+DE009C,Dresden
+DE010C,Dortmund
+DE011C,Düsseldorf
+DE012C,Bremen
+DE013C,Hannover
+DE014C,Nürnberg
+DE015C,Bochum
+DE016C,Bielefeld
+DE017C,Halle an der Saale
+DE018C,Magdeburg
+DE019C,Wiesbaden
+DE024C,Trier
+DE025C,Freiburg im Breisgau
+DE026C,Regensburg
+DE028C,Weimar
+DE030C,Erfurt
+DE031C,Augsburg
+DE032C,Bonn
+DE033C,Karlsruhe
+DE034C,Mönchengladbach
+DE035C,Mainz
+DE036C,Kiel
+DE037C,Saarbrücken
+DE038C,Potsdam
+DE039C,Koblenz
+DE040C,Rostock
+DE047C,Tübingen
+DE049C,Flensburg
+DE051C,Konstanz
+DE055C,Lüneburg
+DE059C,Bamberg
+DE068C,Stralsund
+DE069C,Friedrichshafen
+DE080C,Duisburg
+DE081C,Mannheim
+DE082C,Gelsenkirchen
+DE083C,Münster
+DE084C,Chemnitz
+DE085C,Braunschweig
+DE086C,Aachen
+DE087C,Krefeld
+DE088C,Oberhausen
+DE089C,Lübeck
+DE091C,Kassel
+DE100C,Heidelberg
+DE102C,Würzburg
+DE105C,Bremerhaven
+DE124C,Wuppertal
+DK,Denmark
+DK001C,København (greater city)
+DK002C,Århus
+DK003C,Odense
+DK004C,Aalborg
+EE,Estonia
+EE001C,Tallinn
+EE002C,Tartu
+EL,Greece
+EL001C,Athina (greater city)
+EL002C,Thessaloniki (greater city)
+EL004C,Irakleio (greater city)
+EL014C,Chania (greater city)
+ES,Spain
+ES001C,Madrid (greater city)
+ES002C,Barcelona (greater city)
+ES003C,Valencia (greater city)
+ES004C,Sevilla
+ES005C,Zaragoza
+ES006C,Málaga
+ES007C,Murcia
+ES008C,"Palmas de Gran Canaria, Las"
+ES009C,Valladolid (greater city)
+ES010C,Palma de Mallorca
+ES011C,Santiago de Compostela
+ES012C,Vitoria-Gasteiz
+ES013C,Oviedo
+ES014C,Pamplona/Iruña (greater city)
+ES016C,Toledo
+ES019C,Bilbao (greater city)
+ES020C,Córdoba
+ES021C,Alicante/Alacant (greater city)
+ES022C,Vigo
+ES023C,Gijón
+ES024C,Santa Cruz de Tenerife (greater city)
+ES025C,A Coruña (greater city)
+ES032C,Torrevieja
+ES033C,"Puerto de Santa María, El"
+ES044C,Benidorm
+ES048C,Fuengirola
+ES052C,Torremolinos (greater city)
+ES059C,Granada (greater city)
+ES060C,Elche/Elx
+ES061C,Cartagena
+ES062C,Jerez de la Frontera
+ES063C,San Sebastián/Donostia (greater city)
+ES067C,Salamanca (greater city)
+ES071C,Cádiz
+ES080C,Marbella
+ES085C,Benalmádena
+ES086C,Chiclana de la Frontera
+ES089C,Eivissa
+ES096C,Puerto de la Cruz (greater city)
+FI,Finland
+FI001C,Helsinki/Helsingfors
+FI002C,Tampere/Tammerfors
+FI003C,Turku/Åbo
+FI004C,Oulu/Uleåborg
+FI005C,Espoo/Esbo
+FI006C,Vantaa/Vanda
+FI008C,Kuopio
+FR,France
+FR001C,Paris (greater city)
+FR002C,Lyon (greater city)
+FR003C,Lille (greater city)
+FR004C,Marseille (greater city)
+FR005C,Bordeaux (greater city)
+FR006C,Toulouse (greater city)
+FR007C,Nantes (greater city)
+FR008C,Nice (greater city)
+FR009C,Strasbourg (greater city)
+FR010C,Rouen (greater city)
+FR011C,Montpellier (greater city)
+FR012C,Grenoble (greater city)
+FR013C,Tours (greater city)
+FR015C,Toulon (greater city)
+FR016C,Rennes (greater city)
+FR017C,Reims (greater city)
+FR018C,Orléans (greater city)
+FR019C,Nancy (greater city)
+FR020C,Dijon (greater city)
+FR033C,Aix-en-Provence
+FR038C,Annecy (greater city)
+FR040C,Bayonne (greater city)
+FR043C,Avignon (greater city)
+FR049C,Fréjus (greater city)
+FR054C,La Rochelle (greater city)
+FR065C,Colmar (greater city)
+HR,Croatia
+HR001C,Zagreb
+HR005C,Split (greater city)
+HR006C,Pula/Pola
+HR007C,Zadar
+HU,Hungary
+HU001C,Budapest (greater city)
+HU005C,Debrecen
+IE,Ireland
+IE001C,Dublin (greater city)
+IE002C,Cork (greater city)
+IE004C,Galway (greater city)
+IS,Iceland
+IS001C,Reykjavík
+IT,Italy
+IT001C,Roma
+IT002C,Milano (greater city)
+IT003C,Napoli (greater city)
+IT004C,Torino
+IT005C,Palermo
+IT006C,Genova
+IT007C,Firenze
+IT008C,Bari
+IT009C,Bologna
+IT010C,Catania (greater city)
+IT011C,Venezia
+IT012C,Verona
+IT015C,Trieste
+IT026C,Cagliari (greater city)
+IT027C,Padova
+IT035C,La Spezia
+IT039C,Como
+IT040C,Pisa
+IT064C,Messina
+IT071C,Rimini
+IT072C,Siracusa
+IT073C,Bergamo (greater city)
+LT,Lithuania
+LT001C,Vilnius
+LT002C,Kaunas
+LT005C,Klaipėda
+LU,Luxembourg
+LU001C,Luxembourg (greater city)
+LV,Latvia
+LV001C,Rīga
+MT,Malta
+MT001C,Greater Valletta
+NL,Netherlands
+NL001C,Amsterdam (greater city)
+NL002C,Alkmaar (greater city)
+NL004C,Almere
+NL007C,Apeldoorn
+NL013C,Ede
+NL014C,Eindhoven (greater city)
+NL017C,'s-Gravenhage (greater city)
+NL018C,Groningen
+NL019C,Haarlem (greater city)
+NL020C,Haarlemmermeer
+NL021C,Heemskerk (greater city)
+NL029C,Leiden (greater city)
+NL031C,Maastricht
+NL032C,Middelburg       
+NL037C,Rotterdam (greater city)
+NL041C,Tilburg (greater city)
+NL042C,Utrecht (greater city)
+NL045C,Zaanstad (greater city)
+NO,Norway
+NO001C,Oslo (greater city)
+NO002C,Bergen
+NO003C,Trondheim
+NO004C,Stavanger (greater city)
+PL,Poland
+PL001C,Warszawa
+PL002C,Łódź
+PL003C,Kraków
+PL004C,Wrocław
+PL005C,Poznań
+PL006C,Gdańsk
+PL007C,Szczecin
+PL008C,Bydgoszcz
+PL009C,Lublin
+PL010C,Katowice
+PL011C,Białystok
+PL013C,Toruń
+PL024C,Częstochowa
+PL025C,Radom
+PL053C,Gdynia
+PT,Portugal
+PT001C,Lisboa (greater city)
+PT002C,Porto (greater city)
+PT004C,Funchal (greater city)
+PT007C,Ponta Delgada (greater city)
+PT009C,Faro (greater city)
+PT014C,Sintra (greater city)
+RO,Romania
+RO001C,București
+RO002C,Cluj-Napoca
+RO003C,Timișoara (greater city)
+RO004C,Craiova
+RO005C,Brăila
+RO006C,Oradea
+RO009C,Sibiu
+RO023C,Constanța
+RO024C,Iași (greater city)
+RO025C,Galați
+RO026C,Brașov
+RO027C,Ploiești
+SE,Sweden
+SE001C,Stockholm (greater city)
+SE002C,Göteborg (greater city)
+SE003C,Malmö
+SE005C,Umeå
+SE006C,Uppsala
+SE013C,Lund
+SE014C,Borås
+SI,Slovenia
+SI001C,Ljubljana
+SK,Slovakia
+SK001C,Bratislava (greater city)
+SK002C,Košice (greater city)

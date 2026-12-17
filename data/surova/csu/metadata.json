@@ -1,0 +1,16 @@
+{
+ "huz_brno_mesicne": {
+  "do": "2026-10",
+  "od": "2025-01",
+  "radku": 198,
+  "url": "https://data.csu.gov.cz/api/dotaz/v1/data/vybery/CRU02KRT1?format=CSV&kodZvlast=true&rozsah=CELY_VYBER",
+  "vyber": "CRU02KRT1"
+ },
+ "huz_brno_rocne": {
+  "do": "2025",
+  "od": "2012",
+  "radku": 126,
+  "url": "https://data.csu.gov.cz/api/dotaz/v1/data/vybery/CRU02KRT3?format=CSV&kodZvlast=true&rozsah=CELY_VYBER",
+  "vyber": "CRU02KRT3"
+ }
+}

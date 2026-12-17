@@ -1,0 +1,52 @@
+{
+ "huz_brno_mesicne.csv": {
+  "licence": "otevřená data ČSÚ, uveďte zdroj",
+  "popis": "Brno: hosté a přenocování v hromadných ubytovacích zařízeních, měsíčně (od 2025).",
+  "poznamka": "Hromadná ubytovací zařízení (hotely, penziony, kempy, ubytovny…).",
+  "vyber": "CRU02KRT1",
+  "zdroj": "ČSÚ, DataStat, sada CRU02KR"
+ },
+ "huz_brno_rocne.csv": {
+  "licence": "otevřená data ČSÚ, uveďte zdroj",
+  "popis": "Brno: hosté a přenocování v hromadných ubytovacích zařízeních, ročně.",
+  "poznamka": "Hromadná ubytovací zařízení (hotely, penziony, kempy, ubytovny…).",
+  "vyber": "CRU02KRT3",
+  "zdroj": "ČSÚ, DataStat, sada CRU02KR"
+ },
+ "platformy_brno_rocne.csv": {
+  "aktualizace_zdroje": "2026-09-22T23:00:00+0200",
+  "licence": "CC BY 4.0, © Evropská unie",
+  "popis": "Brno: pobyty, přenocování (domácí/zahraniční hosté) a pronajaté noci v ubytování přes online platformy, ročně.",
+  "poznamka": "Ubytování nabízené přes platformy Airbnb, Booking, Expedia a Tripadvisor (data předávaná platformami Eurostatu).",
+  "sada": "tour_ce_oarc",
+  "zdroj": "Eurostat"
+ },
+ "platformy_jihovychod_mesicne.csv": {
+  "aktualizace_zdroje": "2026-10-02T11:00:00+0200",
+  "licence": "CC BY 4.0, © Evropská unie",
+  "popis": "Přenocování přes online platformy v regionu soudržnosti Jihovýchod (JMK + Vysočina) po měsících; pro Brno samotné měsíční data nejsou.",
+  "poznamka": "Ubytování nabízené přes platformy Airbnb, Booking, Expedia a Tripadvisor (data předávaná platformami Eurostatu).",
+  "sada": "tour_ce_omn12",
+  "zdroj": "Eurostat"
+ },
+ "platformy_mesta_rocne.csv": {
+  "aktualizace_zdroje": "2026-09-22T23:00:00+0200",
+  "licence": "CC BY 4.0, © Evropská unie",
+  "popis": "Přenocování přes online platformy ve srovnatelných městech střední Evropy, index 2019 = 100.",
+  "poznamka": "Ubytování nabízené přes platformy Airbnb, Booking, Expedia a Tripadvisor (data předávaná platformami Eurostatu).",
+  "sada": "tour_ce_oarc",
+  "zdroj": "Eurostat"
+ },
+ "platformy_vs_huz_rocne.csv": {
+  "licence": "CC BY 4.0 / otevřená data ČSÚ",
+  "popis": "Brno: přenocování přes online platformy vedle přenocování v hromadných ubytovacích zařízeních.",
+  "poznamka": "Soubory se mohou částečně překrývat (penzion nabízený i přes Booking je v obou), proto poměr, ne podíl na součtu.",
+  "zdroj": "Eurostat (tour_ce_oarc) a ČSÚ (CRU02KR)"
+ },
+ "poplatek_z_pobytu.csv": {
+  "licence": "otevřená data MF, uveďte zdroj",
+  "popis": "Příjem statutárního města Brna z poplatku z pobytu (do 2019 lázeňský/rekreační poplatek + poplatek z ubytovací kapacity), Kč.",
+  "poznamka": "U neuzavřeného roku je skutečnost od počátku roku do uvedeného měsíce.",
+  "zdroj": "MF ČR, Monitor státní pokladny, výkaz FIN 2-12 M"
+ }
+}
