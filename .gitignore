@@ -1,4 +1,6 @@
 _site/
+# generuje web.py (lokálně i v GitHub Pages)
+web/data/
 __pycache__/
 *.pyc
 # surová data AirDNA nikdy do veřejného repa

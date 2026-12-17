@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krátkodobé ubytování v Brně</title>
+<meta name="description" content="Kolik bytů se v Brně pronajímá přes Airbnb a Booking, jak jsou obsazené a za kolik, kolik nocí v nich hosté stráví ve srovnání s hotely a kolik město vybere na poplatku z pobytu.">
+<link rel="stylesheet" href="styl.css?v=2">
+</head>
+<body>
+<a class="preskocit" href="#obsah">Přeskočit na obsah</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dum" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-mesic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-postel" viewBox="0 0 24 24"><path d="M3 18V7m0 7h18v4m0-4v-2.5A2.5 2.5 0 0 0 18.5 9H11v5M7 11.5h.01"/></symbol>
+  <symbol id="i-klic" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-3 3 2 2m-5 1 2 2"/></symbol>
+  <symbol id="i-lide" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.3A6 6 0 0 1 21 20"/></symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-mince" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+  <symbol id="i-stahnout" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+</svg>
+
+<header class="hlava">
+  <div class="obal hlava-obsah">
+    <div>
+      <p class="stitek">data.Brno · cestovní ruch</p>
+      <h1>Krátkodobé ubytování v Brně</h1>
+      <p class="uvod">Kolik bytů a domů se v Brně pronajímá přes Airbnb, Booking a další platformy, jak jsou obsazené
+        a za kolik, kolik nocí v nich hosté stráví ve srovnání s hotely a kolik město vybere na poplatku z pobytu.</p>
+    </div>
+    <svg class="ilustrace" viewBox="0 0 220 150" aria-hidden="true">
+      <path class="il-zem" d="M6 138h208"/>
+      <path class="il-dum" d="M40 138V78l45-36 45 36v60M28 88l57-46 57 46"/>
+      <rect class="il-okno" x="56" y="90" width="20" height="18" rx="3"/>
+      <rect class="il-okno" x="94" y="90" width="20" height="18" rx="3"/>
+      <path class="il-dvere" d="M76 138v-22a9 9 0 0 1 18 0v22"/>
+      <path class="il-dum2" d="M150 138V98l28-22 28 22v40M142 104l36-29 36 29"/>
+      <rect class="il-okno" x="166" y="106" width="24" height="16" rx="3"/>
+      <circle class="il-slunce" cx="182" cy="30" r="12"/>
+    </svg>
+  </div>
+</header>
+
+<main id="obsah" class="obal">
+  <section class="dlazdice" id="dlazdice" aria-label="Hlavní čísla"></section>
+
+  <section class="kapitola" aria-labelledby="h-nabidky">
+    <h2 id="h-nabidky"><svg class="ikona"><use href="#i-dum"/></svg>Kolik nabídek se pronajímá</h2>
+    <p class="perex" id="perex-nabidky"></p>
+    <div class="mrizka mrizka-21">
+      <div class="karta">
+        <h3>Aktivní nabídky po měsících</h3>
+        <div class="graf" id="g-nabidky"></div>
+        <p class="pozn">Nabídka s aspoň jednou rezervací v daném měsíci. Odhad AirDNA.</p>
+      </div>
+      <div class="karta">
+        <h3>Podle počtu ložnic</h3>
+        <div id="s-loznice" class="pruhy"></div>
+        <p class="pozn" id="pozn-loznice"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="kapitola" aria-labelledby="h-obsazenost">
+    <h2 id="h-obsazenost"><svg class="ikona"><use href="#i-mesic"/></svg>Obsazenost a ceny</h2>
+    <p class="perex" id="perex-obsazenost"></p>
+    <div class="mrizka mrizka-2">
+      <div class="karta">
+        <h3>Obsazenost nabízených nocí</h3>
+        <div class="graf" id="g-obsazenost"></div>
+      </div>
+      <div class="karta">
+        <h3>Průměrná cena za noc</h3>
+        <div class="graf" id="g-cena"></div>
+      </div>
+    </div>
+    <details class="tabulka-det"><summary>Tabulka po měsících</summary><div class="tabulka-obal" id="t-airdna"></div></details>
+  </section>
+
+  <section class="kapitola" aria-labelledby="h-struktura">
+    <h2 id="h-struktura"><svg class="ikona"><use href="#i-klic"/></svg>Jaké nabídky to jsou</h2>
+    <p class="perex" id="perex-struktura"></p>
+    <div class="mrizka mrizka-3">
+      <div class="karta"><h3>Typ ubytování</h3><div id="s-typ" class="pruhy"></div></div>
+      <div class="karta"><h3>Kolik dní v roce je volná k rezervaci</h3><div id="s-dny" class="pruhy"></div></div>
+      <div class="karta"><h3>Kde je inzerovaná</h3><div id="s-kanal" class="pruhy"></div></div>
+    </div>
+    <p class="pozn" id="pozn-struktura"></p>
+  </section>
+
+  <section class="kapitola" aria-labelledby="h-hoste">
+    <h2 id="h-hoste"><svg class="ikona"><use href="#i-lide"/></svg>Platformy a hotely</h2>
+    <p class="perex" id="perex-hoste"></p>
+    <div class="karta">
+      <h3>Přenocování hostů v Brně za rok</h3>
+      <div class="legenda" id="l-hoste"></div>
+      <div class="graf" id="g-hoste"></div>
+      <p class="pozn">Online platformy: Airbnb, Booking, Expedia a Tripadvisor (Eurostat). Hotely a další: hotely, penziony,
+        ubytovny a kempy (ČSÚ). Řady se mohou překrývat, penzion nabízený i přes Booking je v obou.</p>
+      <details class="tabulka-det"><summary>Tabulka</summary><div class="tabulka-obal" id="t-hoste"></div></details>
+    </div>
+  </section>
+
+  <section class="kapitola" aria-labelledby="h-mesta">
+    <h2 id="h-mesta"><svg class="ikona"><use href="#i-mapa"/></svg>Brno a další města</h2>
+    <p class="perex" id="perex-mesta"></p>
+    <div class="karta">
+      <h3>Přenocování přes online platformy, index 2019 = 100</h3>
+      <div class="graf" id="g-mesta"></div>
+      <p class="pozn">Šedě Praha, Ostrava, Bratislava, Graz, Linz, Krakov, Vratislav, Poznaň, Lublaň, Debrecín a Lipsko.
+        Najetím myši zjistíte které. Zdroj: Eurostat.</p>
+      <details class="tabulka-det"><summary>Tabulka</summary><div class="tabulka-obal" id="t-mesta"></div></details>
+    </div>
+  </section>
+
+  <section class="kapitola" aria-labelledby="h-poplatek">
+    <h2 id="h-poplatek"><svg class="ikona"><use href="#i-mince"/></svg>Poplatek z pobytu</h2>
+    <p class="perex" id="perex-poplatek"></p>
+    <div class="karta">
+      <h3>Příjem města z poplatku z pobytu</h3>
+      <div class="graf" id="g-poplatek"></div>
+      <p class="pozn">Do roku 2019 poplatek za lázeňský nebo rekreační pobyt a poplatek z ubytovací kapacity. Platí ho hosté
+        hotelů i bytů z platforem. Světlý sloupec je neuzavřený rok. Zdroj: MF ČR, Monitor státní pokladny.</p>
+      <details class="tabulka-det"><summary>Tabulka</summary><div class="tabulka-obal" id="t-poplatek"></div></details>
+    </div>
+  </section>
+
+  <section class="kapitola" aria-labelledby="h-data">
+    <h2 id="h-data"><svg class="ikona"><use href="#i-stahnout"/></svg>Data ke stažení</h2>
+    <ul class="soubory" id="soubory"></ul>
+  </section>
+
+  <p class="vlozeni-pata">Zdroj: AirDNA, Eurostat, ČSÚ, MF ČR. <a href="./" target="_blank" rel="noopener">Otevřít samostatně s metodikou</a> ·
+    <a href="https://github.com/opendatabrno/airbnb" target="_blank" rel="noopener">data a kód</a></p>
+
+  <section class="metodika" aria-labelledby="h-metodika">
+    <h2 id="h-metodika">Jak číst data</h2>
+    <ul>
+      <li><strong>AirDNA</strong> je analytická firma, která odhaduje obsazenost a tržby z veřejně viditelných kalendářů a cen
+        nabídek na Airbnb a Vrbo a z dat Booking.com. Nejde o oficiální statistiku. Za <strong>aktivní nabídku</strong> se
+        počítá ta, která měla v daném měsíci aspoň jednu rezervaci. Obsazenost je podíl rezervovaných nocí z nocí, kdy byla
+        nabídka volná. Tržby jsou bez poplatků platformy a bez úklidu.</li>
+      <li><strong>Eurostat</strong> dostává data přímo od Airbnb, Bookingu, Expedie a Tripadvisoru. Počítá přenocování
+        (osobonoci): dva hosté na jednu noc jsou dvě přenocování. Ubytování nabízené jinde (vlastní web, jiné portály) v řadě není.</li>
+      <li><strong>Hotely a další hromadná ubytovací zařízení</strong> (ČSÚ) zahrnují hotely, penziony, ubytovny a kempy
+        s aspoň pěti pokoji nebo deseti lůžky. Část z nich se nabízí i přes platformy, proto se řady nesčítají a stránka ukazuje jejich poměr.</li>
+      <li><strong>Poplatek z pobytu</strong> je od roku 2020 rozpočtová položka 1342, do roku 2019 součet položek 1342 a 1345.</li>
+      <li>Meziroční změny ceny a tržeb počítá stránka z měsíčních hodnot v korunách. Dlaždice přímo v aplikaci AirDNA vycházejí
+        z dolarů a dnešního kurzu, proto se mohou o pár procent lišit.</li>
+    </ul>
+    <h2>Zdroje a licence</h2>
+    <ul>
+      <li>AirDNA, trh Brno (<a href="https://www.airdna.co" target="_top">airdna.co</a>): souhrnné měsíční údaje zveřejněné se svolením, © AirDNA.</li>
+      <li>Eurostat: <a href="https://ec.europa.eu/eurostat/databrowser/view/tour_ce_oarc/default/table" target="_top">Short-stay accommodation offered via online collaborative economy platforms</a>, CC BY 4.0.</li>
+      <li>ČSÚ: <a href="https://data.csu.gov.cz" target="_top">DataStat</a>, kapacity a návštěvnost hromadných ubytovacích zařízení.</li>
+      <li>MF ČR: <a href="https://monitor.statnipokladna.gov.cz" target="_top">Monitor státní pokladny</a>, výkaz FIN 2-12 M statutárního města Brna.</li>
+      <li>Zpracování, kód a postup aktualizace: <a href="https://github.com/opendatabrno/airbnb" target="_top">github.com/opendatabrno/airbnb</a>.
+        Starší analýza z roku 2020: <a href="https://data.brno.cz/pages/e05d32fa0efd4a07882dc7d8d58a22b9" target="_top">Airbnb v Brně</a>.</li>
+    </ul>
+    <p class="mut" id="stari-dat"></p>
+  </section>
+</main>
+
+<div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
+<script src="app.js?v=2" defer></script>
+</body>
+</html>

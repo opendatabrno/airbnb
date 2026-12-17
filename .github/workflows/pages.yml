@@ -1,4 +1,4 @@
-# Publikuje web s grafy a daty ke stažení na GitHub Pages.
+# Publikuje web (složka web/, data do web/data/ doplní web.py) na GitHub Pages.
 # Commit z workflow Aktualizace dat (GITHUB_TOKEN) push událost nespustí, proto i workflow_run.
 name: GitHub Pages
 
@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - "vystup/**"
+      - "web/**"
       - "web.py"
       - ".github/workflows/pages.yml"
   workflow_run:
@@ -36,12 +37,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Sestavení webu
+      - name: Data pro web
         run: python web.py
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: web
 
   deploy:
     needs: build

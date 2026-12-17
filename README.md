@@ -38,18 +38,18 @@ Všechny soubory jsou CSV v UTF-8, oddělovač čárka, desetinná tečka.
 zdroje/eurostat.py  ─┐
 zdroje/csu.py       ─┼─► data/surova/ ─► zpracuj.py ─► vystup/ ─► kontrola.py ─► commit
 zdroje/mf.py        ─┤
-data/airdna/ (ručně)┘                                       └─► web.py ─► _site/ (GitHub Pages)
+data/airdna/ (ručně)┘                                       └─► web.py ─► web/data/ (GitHub Pages: web/)
 ```
 
 - `zdroje/*.py` – jen standardní knihovna Pythonu (3.12+), žádné závislosti. Eurostat a ČSÚ se stahují pokaždé celé znovu, aby se promítly zpětné revize. U MF (archiv ~20 MB na rok) se znovu stahuje jen běžný a předchozí rok, `python zdroje/mf.py --vse` stáhne všechny.
 - `zpracuj.py` – sjednotí zdroje do tabulek ve `vystup/` a zapíše `metadata.json`. Soubory přepisuje, jen když se obsah změní.
 - `kontrola.py` – návaznost řad, věrohodné rozsahy, stáří dat, metadata. Při chybě skončí s kódem 1.
-- `web.py` – statický web `_site/index.html` s grafy, tabulkami a daty ke stažení.
+- `web/` – statický web (`index.html`, `styl.css`, `app.js`, grafy v SVG bez knihoven). `web.py` do něj připraví `web/data/data.json` a zkopíruje tabulky ke stažení. Parametr `?vlozeni=1` skryje hlavičku a metodiku pro vložení do stránky na data.brno.cz.
 
 ### GitHub Actions
 
 - **Aktualizace dat** (`.github/workflows/aktualizace.yml`) běží 12. den v měsíci a jde spustit i ručně. Stáhne zdroje, zpracuje je, zkontroluje, a pokud se data změnila, commitne je. Při chybě založí issue.
-- **GitHub Pages** (`.github/workflows/pages.yml`) po úspěšné aktualizaci nebo změně `web.py` přestaví web. V nastavení repa je potřeba zapnout Pages se zdrojem „GitHub Actions“.
+- **GitHub Pages** (`.github/workflows/pages.yml`) po úspěšné aktualizaci nebo změně ve `web/` přestaví web. V nastavení repa je potřeba zapnout Pages se zdrojem „GitHub Actions“.
 
 ### Místně
 
@@ -59,7 +59,8 @@ python zdroje/csu.py
 python zdroje/mf.py
 python zpracuj.py
 python kontrola.py
-python web.py        # pak otevřít _site/index.html
+python web.py
+python -m http.server 8000 --directory web   # pak http://localhost:8000
 ```
 
 ## Měsíční aktualizace AirDNA (ručně)
